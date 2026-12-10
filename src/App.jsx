@@ -216,6 +216,26 @@ function Skills() {
   );
 }
 
+function WhatsNext() {
+  return (
+    <section className="full-section">
+      <div className="section-label">What's Next</div>
+      <div className="next-card">
+        <div className="next-icon">🏡</div>
+        <div className="next-content">
+          <div className="next-title">Getting my Real Estate License</div>
+          <p className="next-desc">
+            I'm currently working through the Colibri Real Estate pre-licensing course to get licensed in Utah.
+            I've always been interested in how markets work — real estate feels like a natural extension of that curiosity,
+            and something I want to do alongside tech.
+          </p>
+          <span className="tag">Colibri Real Estate · Utah Pre-License Course</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <section id="contact" className="full-section contact-section">
@@ -245,6 +265,8 @@ export default function App() {
         <Experience />
         <div className="mag-rule" />
         <Skills />
+        <div className="mag-rule" />
+        <WhatsNext />
         <div className="mag-rule" />
         <Contact />
       </main>
