@@ -55,7 +55,7 @@ export const experience = [
     skills: ["Java", "Spring Boot", "Apache Kafka", "Docker", "PostgreSQL", "REST APIs", "JUnit"],
   },
   {
-    title: "Co-Founder & Software Engineering Intern",
+    title: "Co-Founder & Lead Engineer",
     company: "Conscious LLC",
     location: "consciousapp.org",
     dates: "May 2024 – Present",
@@ -150,8 +150,8 @@ export const projects = [
 ];
 
 export const skills = {
-  "Languages": ["Python", "Java", "JavaScript", "TypeScript", "C++", "C", "C#", "Dart", "R", "SQL", "Bash", "YAML"],
   "AI / ML": ["TensorFlow", "PyTorch", "Scikit-learn", "Hugging Face", "OpenAI API", "LLMs / Prompt Engineering", "Deep Learning", "NLP", "Computer Vision", "UNet", "MobileNetV2"],
+  "Languages": ["Python", "Java", "JavaScript", "TypeScript", "C++", "C", "C#", "Dart", "R", "SQL", "Bash", "YAML"],
   "Full-Stack": ["React.js", "Node.js", "Flutter", "FastAPI", "Firebase", "DynamoDB", "REST APIs", "MySQL", "PostgreSQL", "Flutter Bloc", "Hive"],
   "Tools & Infra": ["AWS (Lambda, API Gateway, DynamoDB, Cognito, S3)", "AWS SAM", "Docker", "Git/GitHub", "CI/CD (GitHub Actions)", "Spring Boot", "Apache Kafka", "Jira", "Confluence", "Figma", "Postman", "pytest"],
 };
@@ -215,7 +215,7 @@ export const awards = [
     name: "Dean's List",
     competition: "University of Utah College of Engineering",
     description: "Fall 2022, Spring 2023, Fall 2023, Spring 2024, Fall 2024, Spring 2025.",
-    year: "2022–2025",
+    year: "2022–2026",
   },
   {
     name: "1st Place — HOSA State Health Informatics",

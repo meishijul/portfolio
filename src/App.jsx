@@ -1,250 +1,172 @@
 import { Link } from "react-router-dom";
 import { info, education, experience, projects, skills, awards } from "./data";
-import "./App.css";
+import "./Night.css";
 
-function Nav() {
-  return (
-    <nav className="nav">
-      <span className="nav-name">{info.name}</span>
-      <ul>
-        <li><Link to="/conscious">Conscious ↗</Link></li>
-        <li><a href={`mailto:${info.email}`}>Email</a></li>
-        <li><a href={info.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
-        <li><a href={info.github} target="_blank" rel="noreferrer">GitHub</a></li>
-      </ul>
-    </nav>
-  );
-}
+// public/ files live under Vite's base (/portfolio/), so root-relative paths 404.
+const asset = (file) => import.meta.env.BASE_URL + file;
+
+// The skyline. Every line restates something in data.js.
+const towers = [
+  ["conscious", "$20k", "1st place, Wilkes Center Student Innovation Prize for Conscious"],
+  ["breathesafeslc", "1st", "AWS AI Hackathon, air quality forecasting"],
+  ["mars-weather-classifier", "Best", "use of AI/ML, Mars rover images"],
+  ["education", "Full ride", "tuition, housing and food, University of Utah College of Engineering"],
+];
+
+const slug = (name) => name.toLowerCase().replace(/\W+/g, "-");
+// HashRouter owns the URL hash, so in-page jumps scroll instead of linking.
+const go = (id) => () => document.getElementById(id)?.scrollIntoView();
+const Out = ({ href, children, ...rest }) => <a href={href} target="_blank" rel="noreferrer" {...rest}>{children}</a>;
+const List = ({ items }) => <p className="nt-list">{items.join("  /  ")}</p>;
 
 function Hero() {
   return (
-    <header className="hero">
-      <div className="hero-left">
-        <div className="hero-photo-wrap">
-          <img src="/headshot.jpg" alt="Ishita Juluru" className="hero-photo" />
+    <header className="nt-hero">
+      <div className="nt-rain" aria-hidden="true" />
+      <div className="nt-wrap nt-intro">
+        <div>
+          <h1><span>Ishita</span> <span>Juluru</span></h1>
+          <p className="nt-role">AI / ML and full-stack engineer at WebBank, {info.location}</p>
+          <div className="nt-actions">
+            <a href={`mailto:${info.email}`} className="nt-btn nt-btn-lit">Get in touch</a>
+            <Out href={info.linkedin} className="nt-btn">LinkedIn</Out>
+            <Out href={info.github} className="nt-btn">GitHub</Out>
+          </div>
         </div>
-        <div className="hero-text">
-          <h1 className="hero-name">Ishita<br /><span>Juluru.</span></h1>
-          <p className="hero-bio">{info.about}</p>
-          <p className="hero-interests">{info.interests}</p>
-        </div>
+        <img src={asset("headshot-web.jpg")} alt="Ishita Juluru" className="nt-photo" width="840" height="1050" />
       </div>
-      <div className="hero-pills">
-        <span className="pill pill-green">Software Engineer @ WebBank</span>
-        <span className="pill pill-orange">AI / ML · Full-Stack</span>
-        <span className="pill pill-purple">University of Utah · {education.gpa} GPA</span>
-        <span className="pill pill-muted">📍 {info.location}</span>
-        <div className="hero-cta">
-          <a href={`mailto:${info.email}`} className="btn btn-primary">Get in Touch</a>
-          <a href={info.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline">LinkedIn</a>
-          <a href={info.github} target="_blank" rel="noreferrer" className="btn btn-outline">GitHub</a>
-        </div>
+      <div className="nt-wrap nt-skyline">
+        {towers.map(([id, figure, label]) => (
+          <button key={id} className="nt-tower" onClick={go(id)}>
+            <strong>{figure}</strong>
+            <span>{label}</span>
+          </button>
+        ))}
       </div>
     </header>
   );
 }
 
-function ConsciousFeature() {
+function Conscious() {
   return (
-    <div className="conscious-feature">
-      <div className="conscious-header">
+    <section id="conscious" className="nt-wrap">
+      <h2 className="nt-neon">Conscious</h2>
+      <div className="nt-split">
         <div>
-          <div className="conscious-eyebrow">Featured Project · Co-founder &amp; Lead Engineer</div>
-          <h2 className="conscious-title">Conscious</h2>
-          <p className="conscious-tagline">
-            Scan any grocery item and see its real carbon and water cost — plus a lower-impact swap — in seconds.
-          </p>
-          <p className="conscious-story">
-            Standing in the grocery aisle, reading about another wildfire, with no quick way to tell which product does less harm. Greenwashing is everywhere and nobody has time to research each item — so I co-built Conscious with three teammates as a University of Utah senior capstone. We shipped it to the App Store and Google Play. I now run Conscious LLC and am piloting B2B carbon footprint reports.
-          </p>
-          <div className="conscious-stats">
-            <div className="cstat"><span className="cstat-num">277</span><span className="cstat-label">product categories</span></div>
-            <div className="cstat"><span className="cstat-num">173</span><span className="cstat-label">backend tests</span></div>
-            <div className="cstat"><span className="cstat-num">25k</span><span className="cstat-label">lines of code</span></div>
-            <div className="cstat"><span className="cstat-num">5.0★</span><span className="cstat-label">App Store rating</span></div>
-          </div>
-          <div className="tag-row" style={{ marginBottom: "16px" }}>
-            {["Flutter", "FastAPI", "AWS Lambda", "DynamoDB", "OpenAI GPT-4o", "Agribalyse LCA", "Open Food Facts"].map(s => <span key={s} className="tag">{s}</span>)}
-          </div>
-          <div className="conscious-links">
-            <Link to="/conscious" className="btn btn-primary">Read Case Study →</Link>
-            <a href="https://apps.apple.com/us/app/consciouss/id6759814422" target="_blank" rel="noreferrer" className="btn btn-outline">App Store ↗</a>
-            <a href="https://play.google.com/store/apps/details?id=com.conscious.app" target="_blank" rel="noreferrer" className="btn btn-outline">Google Play ↗</a>
+          <p className="nt-lead">Scan any grocery item and see its real carbon and water cost, plus a lower-impact swap, in seconds.</p>
+          <p className="nt-role-small">Co-founder and Lead Engineer</p>
+          <p>Standing in the grocery aisle, reading about another wildfire, with no quick way to tell which product does less harm. Greenwashing is everywhere and nobody has time to research each item, so I co-built Conscious with three teammates as a University of Utah senior capstone. We shipped it to the App Store and Google Play. I now run Conscious LLC and am piloting B2B carbon footprint reports.</p>
+          <div className="nt-actions">
+            <Link to="/conscious" className="nt-btn nt-btn-lit">Read the case study</Link>
+            <Out href="https://apps.apple.com/us/app/consciouss/id6759814422" className="nt-btn">App Store</Out>
+            <Out href="https://play.google.com/store/apps/details?id=com.conscious.app" className="nt-btn">Google Play</Out>
           </div>
         </div>
+        <div>
+          <dl className="nt-stats">
+            {[["277", "product categories"], ["173", "backend tests"], ["25k", "lines of code"], ["5.0★", "App Store rating"]].map(([n, l]) => (
+              <div key={l}><dt>{l}</dt><dd>{n}</dd></div>
+            ))}
+          </dl>
+          <List items={["Flutter", "FastAPI", "AWS Lambda", "DynamoDB", "OpenAI GPT-4o", "Agribalyse LCA", "Open Food Facts"]} />
+        </div>
       </div>
-      <div className="conscious-screens">
-        <img src="/conscious-d.jpg" alt="Scan a grocery item" className="cscreen" />
-        <img src="/conscious-c.jpg" alt="See its carbon footprint" className="cscreen" />
-        <img src="/conscious-a.jpg" alt="Compare lower-carbon options" className="cscreen" />
-        <img src="/conscious-b.jpg" alt="See how it's calculated" className="cscreen" />
-      </div>
-    </div>
-  );
-}
-
-function FeaturedProjects() {
-  const featured = projects.filter((p) => p.featured && p.name !== "Conscious App");
-  return (
-    <section id="projects" className="main-section">
-      <div className="section-label">Featured Work</div>
-      <ConsciousFeature />
-      <div className="featured-list" style={{ marginTop: "8px" }}>
-        {featured.map((p) => (
-          <div key={p.name} className="feat-card">
-            <div className="feat-card-top">
-              <div className="feat-name">
-                {p.link
-                  ? <a href={p.link} target="_blank" rel="noreferrer">{p.name} ↗</a>
-                  : p.name}
-              </div>
-              <div className="feat-links">
-                {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="feat-link">GitHub ↗</a>}
-                {p.appStore && <a href={p.appStore} target="_blank" rel="noreferrer" className="feat-link">App Store ↗</a>}
-                {p.playStore && <a href={p.playStore} target="_blank" rel="noreferrer" className="feat-link">Play Store ↗</a>}
-              </div>
-            </div>
-            <p className="feat-desc">{p.description}</p>
-            <div className="tag-row">
-              {p.skills.map((s) => <span key={s} className="tag">{s}</span>)}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="section-label" style={{ marginTop: "2.5rem" }}>More Projects</div>
-      <div className="more-projects">
-        {projects.filter((p) => !p.featured).map((p) => (
-          <div key={p.name} className="more-card">
-            <div className="more-name">{p.name}</div>
-            <div className="more-desc">{p.description}</div>
-            <div className="tag-row" style={{ marginTop: "8px" }}>
-              {p.skills.map((s) => <span key={s} className="tag">{s}</span>)}
-            </div>
-            {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="feat-link" style={{ marginTop: "6px", display: "inline-block" }}>GitHub ↗</a>}
-          </div>
+      <div className="nt-screens">
+        {[["d", "Scan a grocery item"], ["c", "See its carbon footprint"], ["a", "Compare lower-carbon options"], ["b", "See how it's calculated"]].map(([f, alt]) => (
+          <img key={f} src={asset(`conscious-${f}.jpg`)} alt={alt} loading="lazy" width="920" height="2000" />
         ))}
       </div>
     </section>
   );
 }
 
-function Sidebar() {
-  const topAwards = awards.slice(0, 5);
+function Projects() {
+  const featured = projects.filter((p) => p.featured && p.name !== "Conscious App");
   return (
-    <aside className="sidebar">
-      {/* Awards */}
-      <div className="sidebar-section">
-        <div className="section-label">Highlights</div>
-        <div className="sidebar-awards">
-          {topAwards.map((a) => (
-            <div key={a.name} className="sidebar-award">
-              <div className="sidebar-award-name">
-                {a.link
-                  ? <a href={a.link} target="_blank" rel="noreferrer">{a.name} ↗</a>
-                  : a.name}
-                {a.amount && <span className="sidebar-amount">{a.amount}</span>}
-              </div>
-              <div className="sidebar-award-meta">{a.competition} · {a.year}</div>
-            </div>
-          ))}
-        </div>
+    <section className="nt-wrap">
+      <h2>Models in the wild</h2>
+      {featured.map((p) => (
+        <article key={p.name} id={slug(p.name)} className="nt-project">
+          <h3 className="nt-neon">{p.name}</h3>
+          <div>
+            <p className="nt-lead">{p.description}</p>
+            <List items={p.skills} />
+            {p.github && <Out href={p.github} className="nt-btn">View on GitHub</Out>}
+          </div>
+        </article>
+      ))}
+      <div className="nt-more">
+        {projects.filter((p) => !p.featured).map((p) => (
+          <article key={p.name}>
+            <h3>{p.name}</h3>
+            <p>{p.description}</p>
+            <List items={p.skills} />
+          </article>
+        ))}
       </div>
-
-      {/* Education */}
-      <div className="sidebar-section">
-        <div className="section-label">Education</div>
-        <div className="sidebar-edu">
-          <div className="sidebar-edu-degree">{education.degree}</div>
-          <div className="sidebar-edu-school">{education.school}</div>
-          <div className="sidebar-edu-meta">GPA {education.gpa} · {education.honors} · Grad {education.grad}</div>
-          <div className="sidebar-edu-note">{education.scholarshipNote}</div>
-        </div>
-      </div>
-
-    </aside>
+    </section>
   );
 }
 
 function Experience() {
   return (
-    <section id="experience" className="full-section">
-      <div className="section-label">Experience</div>
-      <div className="exp-grid">
+    <section id="experience" className="nt-wrap">
+      <h2>The line so far</h2>
+      <ol className="nt-line">
         {experience.map((e) => (
-          <div key={e.company} className={`exp-card ${e.highlight ? "highlight" : ""}`}>
-            <div className="exp-header">
-              <div>
-                <div className="exp-title">{e.title}</div>
-                <div className="exp-company">
-                  {e.link
-                    ? <a href={e.link} target="_blank" rel="noreferrer">{e.company}</a>
-                    : e.company}
-                  {e.location && <span className="exp-location"> · {e.location}</span>}
-                </div>
-              </div>
-              <span className="exp-dates">{e.dates}</span>
-            </div>
-            <ul className="exp-bullets">
-              {e.bullets.map((b, i) => <li key={i}>{b}</li>)}
-            </ul>
-            <div className="tag-row">
-              {e.skills.map((s) => <span key={s} className="tag">{s}</span>)}
-            </div>
-          </div>
+          <li key={e.company}>
+            <p className="nt-dates">{e.dates}</p>
+            <h3>{e.title}</h3>
+            <p className="nt-company">{e.link ? <Out href={e.link}>{e.company}</Out> : e.company}{e.location && `, ${e.location}`}</p>
+            <ul>{e.bullets.map((b) => <li key={b}>{b}</li>)}</ul>
+            <List items={e.skills} />
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }
 
-function Skills() {
+function Record() {
   return (
-    <section className="full-section">
-      <div className="section-label">Skills</div>
-      <div className="skills-grid">
+    <section className="nt-wrap nt-split">
+      <div>
+        <h2>Awards</h2>
+        <ul className="nt-awards">
+          {awards.slice(0, 5).map((a) => (
+            <li key={a.name}>
+              <h3>{a.link ? <Out href={a.link}>{a.name}</Out> : a.name}{a.amount && <em> {a.amount}</em>}</h3>
+              <p>{a.competition}, {a.year}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 id="education">Education</h2>
+        <p className="nt-lead">{education.degree}, {education.school}</p>
+        <p>GPA {education.gpa}. {education.honors}. Graduated {education.grad}.</p>
+        <p>{education.scholarshipNote}</p>
+        <h2 className="nt-gap">Skills</h2>
         {Object.entries(skills).map(([cat, list]) => (
-          <div key={cat} className="skills-col">
-            <div className="skills-col-title">{cat}</div>
-            <div className="tag-row">
-              {list.map((s) => <span key={s} className="tag">{s}</span>)}
-            </div>
-          </div>
+          <div key={cat}><h3>{cat}</h3><List items={list} /></div>
         ))}
       </div>
     </section>
   );
 }
 
-function WhatsNext() {
+function About() {
   return (
-    <section className="full-section">
-      <div className="section-label">What's Next</div>
-      <div className="next-card">
-        <div className="next-icon">🏡</div>
-        <div className="next-content">
-          <div className="next-title">Getting my Real Estate License</div>
-          <p className="next-desc">
-            I'm currently working through the Colibri Real Estate pre-licensing course to get licensed in Utah.
-            I've always been interested in how markets work — real estate feels like a natural extension of that curiosity,
-            and something I want to do alongside tech.
-          </p>
-          <span className="tag">Colibri Real Estate · Utah Pre-License Course</span>
-        </div>
+    <section className="nt-wrap nt-split">
+      <div>
+        <h2>About me</h2>
+        <p className="nt-lead">{info.about}</p>
+        <p>{info.interests}</p>
       </div>
-    </section>
-  );
-}
-
-function Contact() {
-  return (
-    <section id="contact" className="full-section contact-section">
-      <div className="section-label">Contact</div>
-      <p className="contact-sub">Open to full-time roles and collaborations.</p>
-      <div className="contact-links">
-        <a href={`mailto:${info.email}`} className="btn btn-primary">{info.email}</a>
-        <a href={info.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline">LinkedIn</a>
-        <a href={info.github} target="_blank" rel="noreferrer" className="btn btn-outline">GitHub</a>
+      <div>
+        <h2>What's next</h2>
+        <p className="nt-lead">Getting my Real Estate License</p>
+        <p>I'm currently working through the Colibri Real Estate pre-licensing course to get licensed in Utah. I've always been interested in how markets work. Real estate feels like a natural extension of that curiosity, and something I want to do alongside tech.</p>
       </div>
     </section>
   );
@@ -252,27 +174,34 @@ function Contact() {
 
 export default function App() {
   return (
-    <>
-      <Nav />
-      <main className="page">
+    <div className="night">
+      <nav className="nt-nav">
+        <span>{info.name}</span>
+        <ul>
+          <li><button onClick={go("conscious")}>Work</button></li>
+          <li><button onClick={go("experience")}>Experience</button></li>
+          <li><button onClick={go("contact")}>Contact</button></li>
+        </ul>
+      </nav>
+      <main>
         <Hero />
-        <div className="mag-rule" />
-        <div className="mag-body">
-          <FeaturedProjects />
-          <Sidebar />
-        </div>
-        <div className="mag-rule" />
+        <Conscious />
+        <Projects />
         <Experience />
-        <div className="mag-rule" />
-        <Skills />
-        <div className="mag-rule" />
-        <WhatsNext />
-        <div className="mag-rule" />
-        <Contact />
+        <Record />
+        <About />
+        <section id="contact" className="nt-dawn">
+          <div className="nt-wrap">
+            <h2>Open to full-time roles and collaborations.</h2>
+            <div className="nt-actions">
+              <a href={`mailto:${info.email}`} className="nt-btn nt-btn-ink">{info.email}</a>
+              <Out href={info.linkedin} className="nt-btn">LinkedIn</Out>
+              <Out href={info.github} className="nt-btn">GitHub</Out>
+            </div>
+            <p>© 2026 Ishita Juluru</p>
+          </div>
+        </section>
       </main>
-      <footer className="footer">
-        <span>© 2026 Ishita Juluru</span>
-      </footer>
-    </>
+    </div>
   );
 }
