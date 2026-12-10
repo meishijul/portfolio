@@ -131,6 +131,7 @@ img { max-width: 100%; height: auto; }
   .nt-side { position: static; }
   .nt-wrap { padding: 48px 20px; }
   .nt-nav { padding: 4px 20px; }
+  .nt-nav ul { flex-wrap: wrap; gap: 0 4px; margin-left: -12px; }
   .nt-intro { grid-template-columns: minmax(0, 1fr); padding-top: 32px; padding-bottom: 32px; gap: 20px; }
   .nt-photo { width: 128px; grid-row: 1; }
   .nt-split, .nt-project { grid-template-columns: minmax(0, 1fr); gap: 24px; }

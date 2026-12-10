@@ -164,9 +164,10 @@ function About() {
         <p>{info.interests}</p>
       </div>
       <div>
-        <h2>What's next</h2>
+        <h2 id="whats-next">What's next</h2>
         <p className="nt-lead">Getting my Real Estate License</p>
         <p>I'm currently working through the Colibri Real Estate pre-licensing course to get licensed in Utah. I've always been interested in how markets work. Real estate feels like a natural extension of that curiosity, and something I want to do alongside tech.</p>
+        <p>After the course, I want to build a website and real estate apps, and publish the apps on the App Store.</p>
       </div>
     </section>
   );
@@ -180,6 +181,7 @@ export default function App() {
         <ul>
           <li><button onClick={go("conscious")}>Work</button></li>
           <li><button onClick={go("experience")}>Experience</button></li>
+          <li><button onClick={go("whats-next")}>What's next</button></li>
           <li><button onClick={go("contact")}>Contact</button></li>
         </ul>
       </nav>
