@@ -112,7 +112,7 @@ export const projects = [
   {
     name: "BreatheSafeSLC",
     description:
-      "AI-powered air quality forecasting tool using Gradient Boosting Regression on EPA and weather data to predict AQI and send personalized SMS/email alerts to at-risk Salt Lake City residents.",
+      "AI-powered air quality forecasting tool using Gradient Boosting Regression on EPA air quality data to predict AQI and send personalized SMS/email alerts to at-risk Salt Lake City residents.",
     skills: ["Python", "Machine Learning", "Gradient Boosting", "EPA Data"],
     github: "https://github.com/meishijul/BreatheSafeSLC",
     featured: true,
@@ -162,7 +162,7 @@ export const awards = [
   {
     name: "1st Place — AWS AI Hackathon: A Breath of Fresh Air",
     competition: "AWS & One-U Responsible AI Initiative, University of Utah",
-    description: "Won first place for BreatheSafeSLC — an AI-powered air quality forecasting app delivering personalized health alerts based on EPA and weather data.",
+    description: "Won first place for BreatheSafeSLC — an AI-powered air quality forecasting app delivering personalized health alerts based on EPA air quality data.",
     link: "https://rai.utah.edu/students-use-ai-to-solve-air-quality-challenges/",
     year: "Jun 2025",
   },
