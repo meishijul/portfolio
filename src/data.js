@@ -213,7 +213,7 @@ export const awards = [
   {
     name: "Dean's List",
     competition: "University of Utah College of Engineering",
-    description: "Fall 2022, Spring 2023, Fall 2023, Spring 2024, Fall 2024, Spring 2025.",
+    description: "Fall 2022, Spring 2023, Fall 2023, Spring 2024, Fall 2024, Spring 2025, Fall 2025, Spring 2026.",
     year: "2022–2026",
   },
   {

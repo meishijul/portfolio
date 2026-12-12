@@ -22,7 +22,7 @@ export default function ConsciousPage() {
         <header className="nt-wrap nt-cs-head">
           <div className="nt-rain" aria-hidden="true" />
           <h1 className="nt-neon">Conscious</h1>
-          <p className="nt-role-small">Case study. Founder, Consciouss LLC. Senior capstone, team of 4.</p>
+          <p className="nt-role-small">Case study. Co-founder, Conscious LLC. Senior capstone, team of 4.</p>
           <p className="nt-lead">Scan a grocery item and see its real carbon and water cost, plus a lower-impact swap, in seconds.</p>
           <div className="nt-actions">
             <a href="https://apps.apple.com/us/app/consciouss/id6759814422" target="_blank" rel="noreferrer" className="nt-btn nt-btn-lit">Live on iOS</a>
@@ -92,7 +92,7 @@ export default function ConsciousPage() {
               <div className="nt-dates">By the numbers</div>
               <div className="nt-stats">
                 <div><strong>277</strong><span>product categories</span></div>
-                <div><strong>170+</strong><span>automated tests</span></div>
+                <div><strong>173</strong><span>automated tests</span></div>
                 <div><strong>5.0★</strong><span>App Store rating</span></div>
               </div>
             </div>

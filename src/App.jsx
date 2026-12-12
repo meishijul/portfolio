@@ -194,7 +194,7 @@ export default function App() {
         <About />
         <section id="contact" className="nt-dawn">
           <div className="nt-wrap">
-            <h2>Open to full-time roles and collaborations.</h2>
+            <h2>Open to collaborations and side projects.</h2>
             <div className="nt-actions">
               <a href={`mailto:${info.email}`} className="nt-btn nt-btn-ink">{info.email}</a>
               <Out href={info.linkedin} className="nt-btn">LinkedIn</Out>
