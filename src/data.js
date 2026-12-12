@@ -151,6 +151,39 @@ export const projects = [
   },
 ];
 
+// Publications (from LinkedIn, Dec 2026). `authors` lists everyone in order; her name is highlighted on the page.
+export const publications = [
+  {
+    title: "Conscious: Empowering Climate Conscious Purchasing through Product Footprint Intelligence",
+    venue: "Honors Thesis, Kahlert School of Computing, University of Utah",
+    date: "Apr 2026",
+    authors: ["Ishita Juluru"],
+    note: "Faculty mentor: Jeffrey Coles",
+    link: "https://collections.lib.utah.edu/details?id=3041948",
+    linkLabel: "Read the thesis",
+    summary: "How Conscious turns a barcode scan into a product-level carbon and water estimate, with lower-impact swaps, that shoppers can act on in the aisle.",
+    caseStudy: "/conscious",
+  },
+  {
+    title: "Disruption of the Lacunar Canalicular Network in Type 2 Diabetes: Impaired Osteocyte Connectivity in Zucker Diabetic Rats",
+    venue: "bioRxiv preprint",
+    date: "Oct 2025",
+    authors: ["M. Sieverts", "A. Gyulassy", "Ishita Juluru", "V. Pascucci", "C. Acevedo"],
+    summary: "3D confocal reconstructions and connectomics modeling show type 2 diabetes thins the canal network bone cells rely on, a likely contributor to diabetic bone fragility.",
+    link: "https://www.biorxiv.org/content/10.1101/2025.10.29.683583v1",
+    linkLabel: "Read on bioRxiv",
+  },
+  {
+    title: "Segmentation of the lacunar canalicular network in diabetic rat bone",
+    venue: "University of Utah Library (poster from the 2022 ACCESS Symposium)",
+    date: "Apr 2023",
+    authors: ["Ishita Juluru", "M. Sieverts", "C. Acevedo"],
+    summary: "Combined image filters with a U-Net to segment noisy confocal images of rat bone, so diabetic and healthy samples could be compared.",
+    link: "https://collections.lib.utah.edu/ark:/87278/s6psbs9x",
+    linkLabel: "View the poster",
+  },
+];
+
 export const skills = {
   "AI / ML": ["TensorFlow", "PyTorch", "Scikit-learn", "Hugging Face", "OpenAI API", "LLMs / Prompt Engineering", "Deep Learning", "NLP", "Computer Vision", "UNet", "MobileNetV2"],
   "Languages": ["Python", "Java", "JavaScript", "TypeScript", "C++", "C", "C#", "Dart", "R", "SQL", "Bash", "YAML"],

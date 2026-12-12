@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { info, education, experience, projects, skills, awards } from "./data";
+import { info, education, experience, projects, publications, skills, awards } from "./data";
 import "./Night.css";
 
 // public/ files live under Vite's base (/portfolio/), so root-relative paths 404.
@@ -127,6 +127,33 @@ function Experience() {
   );
 }
 
+function Publications() {
+  return (
+    <section id="publications" className="nt-wrap">
+      <h2>Published work</h2>
+      <ul className="nt-pubs">
+        {publications.map((p) => (
+          <li key={p.title}>
+            <p className="nt-dates">{p.date} · {p.venue}</p>
+            <h3>{p.link ? <Out href={p.link}>{p.title}</Out> : p.title}</h3>
+            <p className="nt-authors">
+              {p.authors.map((a, i) => (
+                <span key={a}>{i > 0 && ", "}{a === info.name ? <strong>{a}</strong> : a}</span>
+              ))}
+              {p.note && <> · {p.note}</>}
+            </p>
+            <p>{p.summary}</p>
+            <div className="nt-actions">
+              {p.link && <Out href={p.link} className="nt-btn">{p.linkLabel || "Read it"}</Out>}
+              {p.caseStudy && <Link to={p.caseStudy} className="nt-btn">Read the case study</Link>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Record() {
   return (
     <section className="nt-wrap nt-split">
@@ -190,6 +217,7 @@ export default function App() {
         <Conscious />
         <Projects />
         <Experience />
+        <Publications />
         <Record />
         <About />
         <section id="contact" className="nt-dawn">

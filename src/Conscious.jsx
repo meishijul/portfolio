@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { info } from "./data";
+import { info, publications } from "./data";
+
+const thesis = publications.find((p) => p.caseStudy === "/conscious");
 import "./Night.css";
 
 export default function ConsciousPage() {
@@ -27,6 +29,7 @@ export default function ConsciousPage() {
           <div className="nt-actions">
             <a href="https://apps.apple.com/us/app/consciouss/id6759814422" target="_blank" rel="noreferrer" className="nt-btn nt-btn-lit">Live on iOS</a>
             <a href="https://play.google.com/store/apps/details?id=com.conscious.app" target="_blank" rel="noreferrer" className="nt-btn">Live on Android</a>
+            <a href={thesis.link} target="_blank" rel="noreferrer" className="nt-btn">Read the honors thesis</a>
           </div>
         </header>
 
@@ -83,6 +86,10 @@ export default function ConsciousPage() {
             <div>
               <div className="nt-dates">Status</div>
               <div>Live on iOS &amp; Android · B2B pilots in progress</div>
+            </div>
+            <div>
+              <div className="nt-dates">Honors thesis</div>
+              <div><a href={thesis.link} target="_blank" rel="noreferrer">Kahlert School of Computing, {thesis.date}</a></div>
             </div>
             <div>
               <div className="nt-dates">Stack</div>
