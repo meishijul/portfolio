@@ -3,7 +3,6 @@ export const info = {
   tagline: "CS Graduate · AI/ML · Full-Stack Engineer",
   location: "Salt Lake City, UT",
   email: "juluru.ishita@gmail.com",
-  phone: "208-810-5474",
   linkedin: "https://www.linkedin.com/in/ishita-juluru",
   github: "https://github.com/meishijul",
   about:
