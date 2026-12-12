@@ -35,9 +35,12 @@ export const experience = [
     location: "Salt Lake City, UT",
     dates: "May 2026 – Present",
     bullets: [
-      "Full-time software engineer at WebBank, an FDIC-insured industrial bank and leader in consumer and small business lending.",
+      "Built core features for a company-wide internal AI assistant (Python, Google ADK, Gemini, Claude, MCP): multi-step workflow automation, OCR for image-only PDFs, and versioned widget builds in cloud storage. Cut time to first response on model stalls from 28–47 s to ~12 s, and made hung code-sandbox calls time out after 3 minutes instead of blocking chat for 10.",
+      "Led an AI-agent bug hunt before launching an internal compliance-testing platform: ran 29 rounds of parallel AI code review and shipped ~170 fix commits across 4 Node.js/TypeScript and React repos, including stricter authorization and reviewer-separation checks.",
+      "Engineered ingestion and review features for an internal data platform (Node.js, SQL Server, Postgres, DuckDB): schema-change and PII review workflows, plus event-driven dataset refreshes via Postgres LISTEN/NOTIFY with leader election. Added a per-user write rate limit that stopped a runaway client loop (100–150 writes/min per viewer) from overloading production.",
+      "Delivered full-stack React, TypeScript, and Node.js features: lender-finance reporting with PDF export and spreadsheet budget import, plus drag-and-drop dashboard components in a shared UI library used by 7+ internal apps. Rewrote a scheduling-calendar query from 190 ms to 48 ms.",
     ],
-    skills: ["Software Engineering"],
+    skills: ["Python", "TypeScript", "React", "Node.js", "Google ADK", "Gemini", "Claude", "MCP", "PostgreSQL", "SQL Server", "DuckDB"],
     highlight: true,
   },
   {
