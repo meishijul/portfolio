@@ -114,7 +114,7 @@ export const projects = [
     description:
       "AI-powered air quality forecasting tool using Gradient Boosting Regression on EPA and weather data to predict AQI and send personalized SMS/email alerts to at-risk Salt Lake City residents.",
     skills: ["Python", "Machine Learning", "Gradient Boosting", "EPA Data"],
-    github: "https://github.com/meishijul/AirQualityAIHackathon2025",
+    github: "https://github.com/meishijul/BreatheSafeSLC",
     featured: true,
   },
   {
