@@ -1,4 +1,4 @@
-/* Night City: blue hour to dawn. Tokens and rules in DESIGN.md. */
+/* Night City: blue hour to dawn. Color and font tokens are the custom properties on .night below. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { font-size: 18px; line-height: 1.6; background: #070a18; }
