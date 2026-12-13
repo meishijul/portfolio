@@ -192,6 +192,8 @@ function About() {
       </div>
       <div>
         <h2 id="whats-next">What's next</h2>
+        <p className="nt-lead">Getting AWS Certified as a Machine Learning Engineer</p>
+        <p>I'm taking the course for the AWS Certified Machine Learning Engineer – Associate (MLA-C02) right now and will sit the exam soon.</p>
         <p className="nt-lead">Getting my Real Estate License</p>
         <p>I'm currently working through the Colibri Real Estate pre-licensing course to get licensed in Utah. I've always been interested in how markets work. Real estate feels like a natural extension of that curiosity, and something I want to do alongside tech.</p>
         <p>After the course, I want to build a website and real estate apps, and publish the apps on the App Store.</p>
